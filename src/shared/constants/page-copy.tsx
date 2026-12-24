@@ -523,11 +523,8 @@ export const HOME_PAGE_TEXTS = {
       `${count} projects - mainly Bedrock JsonUI commissions and personal releases for studios and creators, plus web work.`,
     closerDescription: (
       <>
-        I build custom Bedrock UI for servers, studios, and creators. Read{" "}
-        <HashLink href={commissionSectionHref(SECTION_IDS.commissionServices)}>
-          what I build
-        </HashLink>{" "}
-        or send a mockup or short brief, and I will reply with next steps.
+        I build custom Bedrock UI for servers, studios, and creators. Send a
+        mockup or short brief, and I will reply with next steps.
       </>
     ),
   },

@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { HashLink } from "@/shared/ui/hash-link";
 import { ProjectsBoardLink } from "@/shared/ui/projects-tag-link";
 
-import { commissionSectionHref, contactFormHref, SECTION_IDS } from "./anchors";
+import { contactFormHref } from "./anchors";
 
 import type { FAQItem } from "./types";
 
@@ -58,11 +57,7 @@ export const FAQ_ITEMS: FAQItem[] = [
         UIs, menus, chat, and pause screens, plus resource packs, entities,
         Molang, and UI animation when needed. I do not write complex Behavior
         Pack logic, but I structure the UI so your ScriptAPI code can connect to
-        it. For web projects, message me on Discord first.{" "}
-        <HashLink href={commissionSectionHref(SECTION_IDS.commissionServices)}>
-          See what I build
-        </HashLink>
-        .
+        it. For web projects, message me on Discord first.
       </>
     ),
   },
