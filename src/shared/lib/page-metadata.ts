@@ -8,6 +8,10 @@ const DEFAULT_OG_IMAGE = {
   alt: SITE_METADATA.ogImageAlt,
 };
 
+/** Resized copy of a project image: WhatsApp skips link previews over 600 KB and source screenshots reach 1.8 MB. */
+export const sharePreviewSrc = (src: string) =>
+  `/_next/image?url=${encodeURIComponent(src)}&w=1200&q=75`;
+
 type OgImageDescriptor = {
   url: string | URL;
   width?: number;
@@ -69,7 +73,7 @@ export function createPageMetadata({
       title: ogTitle,
       description,
       ...(path ? { url: path } : {}),
-      siteName: SITE_BRAND.name,
+      siteName: SITE_BRAND.siteName,
       images: ogImages,
       locale: "en_US",
       type: openGraphType,

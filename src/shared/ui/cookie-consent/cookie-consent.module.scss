@@ -54,7 +54,7 @@
 .policyLink {
   @include text-body(var(--color-neutral-400));
   @include text-link;
-  @include focus-ring;
+  @include focus-ring(2px);
   align-self: flex-start;
   border-radius: 4px;
 }

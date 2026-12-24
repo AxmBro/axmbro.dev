@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: HOME_TITLE,
     description: SITE_METADATA.homeDescription,
     url: SITE_ORIGIN,
-    siteName: SITE_BRAND.name,
+    siteName: SITE_BRAND.siteName,
     images: [
       {
         url: "/images/ui/og-image.png",

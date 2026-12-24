@@ -16,7 +16,7 @@ import {
 import { getProjectData } from "@/entities/project/server";
 import { YoutubeEmbed } from "@/entities/youtube";
 import { buildBreadcrumbJsonLd, buildProjectJsonLd, JsonLd } from "@/shared/lib/json-ld";
-import { createPageMetadata } from "@/shared/lib/page-metadata";
+import { createPageMetadata, sharePreviewSrc } from "@/shared/lib/page-metadata";
 import { Button, buttonVariantForIndex } from "@/shared/ui/button";
 import { ButtonGroup } from "@/shared/ui/button-group";
 import { ProjectsBoardLink } from "@/shared/ui/projects-tag-link";
@@ -47,7 +47,7 @@ export async function generateMetadata({
     path: projectDetailPath(projectId),
     openGraphType: "article",
     images: thumbnail
-      ? [{ url: thumbnail, width: 1280, height: 720, alt: PROJECT_PAGE_TEXTS.previewAlt(title) }]
+      ? [{ url: sharePreviewSrc(thumbnail), alt: PROJECT_PAGE_TEXTS.previewAlt(title) }]
       : undefined,
     imageAlt: PROJECT_PAGE_TEXTS.previewAlt(title),
   });

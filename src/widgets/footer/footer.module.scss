@@ -74,7 +74,7 @@
 }
 
 .logoInfo {
-  @include focus-ring;
+  @include focus-ring(2px);
   display: flex;
   align-items: center;
   gap: calc(var(--spacing-xs) * 3);
@@ -153,7 +153,7 @@
 
   a {
     @include text-body-sm(var(--color-neutral-400));
-    @include focus-ring;
+    @include focus-ring(2px);
     font-weight: var(--font-weight-body);
     text-decoration: none;
     width: fit-content;
@@ -223,7 +223,7 @@
 }
 
 .copyrightLink {
-  @include focus-ring;
+  @include focus-ring(2px);
   color: var(--color-neutral-400);
   text-decoration: none;
   display: flex;
@@ -247,7 +247,7 @@
 }
 
 .sourceLink {
-  @include focus-ring;
+  @include focus-ring(2px);
   display: flex;
   align-items: center;
   gap: 0.35rem;

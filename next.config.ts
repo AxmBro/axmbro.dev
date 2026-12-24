@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [75],
   },
+  experimental: {
+    agentUpgrade: "security",
+  },
   // Routes of the old Vite site that old links and Google may still request.
   async redirects() {
     return [
