@@ -5,7 +5,8 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      // "<" escaped so text with a closing script tag cannot end the block early
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }
@@ -49,6 +50,17 @@ export function buildPersonJsonLd({ description, sameAs }: PersonJsonLdOptions) 
       addressCountry: "PL",
     },
     sameAs,
+  };
+}
+
+/** Site name shown above the result in Google; read from the home page only. */
+export function buildWebSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_BRAND.siteName,
+    alternateName: SITE_BRAND.name,
+    url: `${SITE_ORIGIN}/`,
   };
 }
 

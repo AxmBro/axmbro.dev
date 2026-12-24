@@ -21,7 +21,7 @@ import {
 import { contactFormHref, SECTION_IDS } from "@/shared/constants/anchors";
 import { ROUTES } from "@/shared/constants/routes";
 import { createPageMetadata } from "@/shared/lib/page-metadata";
-import { buildPersonJsonLd, JsonLd } from "@/shared/lib/json-ld";
+import { buildPersonJsonLd, buildWebSiteJsonLd, JsonLd } from "@/shared/lib/json-ld";
 
 export const metadata: Metadata = createPageMetadata({
   title: SITE_ROLE.headline,
@@ -39,6 +39,7 @@ export default function HomePage() {
     <>
       <AnnouncementBar />
       <ScreenContainer>
+        <JsonLd data={buildWebSiteJsonLd()} />
         <JsonLd
           data={buildPersonJsonLd({
             description: SITE_METADATA.homeDescription,
