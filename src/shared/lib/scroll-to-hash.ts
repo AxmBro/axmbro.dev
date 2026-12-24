@@ -35,3 +35,11 @@ export function scrollToHash(hash?: string, behavior: ScrollBehavior = getScroll
   window.scrollTo({ top, behavior });
   return true;
 }
+
+/** Moves focus to the target like a native jump does, so the next Tab continues from that section. */
+export function focusHashTarget(hash: string) {
+  const target = document.getElementById(parseHashId(hash));
+  if (!target) return;
+  if (target.tabIndex < 0) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}

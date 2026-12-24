@@ -10,7 +10,7 @@ import {
 import { usePathname } from "next/navigation";
 import { hasHash } from "@/shared/lib/has-hash";
 import { normalizePathname } from "@/shared/lib/nav-active";
-import { scrollToHash } from "@/shared/lib/scroll-to-hash";
+import { focusHashTarget, scrollToHash } from "@/shared/lib/scroll-to-hash";
 
 interface HashLinkProps {
   href: string;
@@ -68,6 +68,7 @@ export const HashLink = ({
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     }
     scrollToHash(hash);
+    focusHashTarget(hash);
   };
 
   return (
