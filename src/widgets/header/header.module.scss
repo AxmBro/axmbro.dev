@@ -34,7 +34,7 @@
 }
 
 .logoSection {
-  @include focus-ring;
+  @include focus-ring(2px);
   display: flex;
   align-items: center;
   gap: calc(var(--spacing-xs) * 2);
