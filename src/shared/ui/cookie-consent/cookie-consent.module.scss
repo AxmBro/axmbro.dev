@@ -1,11 +1,14 @@
 @use '../../styles/variables' as *;
 @use '../../styles/mixins' as *;
 
+// Bottom sheet on phones, one low bar above them, so the hero buttons stay visible and clickable at 1440 x 900.
+$bar: '(min-width: #{$breakpoint-tablet + 1px})';
+
 .banner {
   position: fixed;
-  right: var(--layout-gutter-outer);
-  bottom: var(--layout-gutter-outer);
-  left: var(--layout-gutter-outer);
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 10000;
   display: flex;
   flex-direction: column;
@@ -15,26 +18,34 @@
   background: var(--surface-header);
   backdrop-filter: blur(8px);
 
-  @media (min-width: $breakpoint-md) {
-    right: auto;
-    max-width: 28rem;
-  }
-
-  @media (max-width: $breakpoint-tablet) {
-    right: 0;
-    left: 0;
-    bottom: 0;
+  @media #{$bar} {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0 var(--spacing-block);
+    padding-block: var(--spacing-section);
+    padding-inline: max(var(--layout-gutter-outer), (100vw - var(--max-website-width)) / 2);
+    border-width: 1px 0 0;
   }
 }
 
 .title {
   @include text-h2;
   margin: 0;
+
+  @media #{$bar} {
+    @include text-h3;
+    grid-area: 1 / 1;
+  }
 }
 
 .text {
   @include text-body;
   margin: 0;
+
+  @media #{$bar} {
+    grid-area: 2 / 1;
+  }
 }
 
 .actions {
@@ -49,6 +60,12 @@
     min-width: 0;
     width: 100%;
   }
+
+  @media #{$bar} {
+    grid-area: 1 / 3 / span 2;
+    width: 15rem;
+    margin-top: 0;
+  }
 }
 
 .policyLink {
@@ -57,4 +74,9 @@
   @include focus-ring(2px);
   align-self: flex-start;
   border-radius: 4px;
+
+  @media #{$bar} {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+  }
 }
